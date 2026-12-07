@@ -103,5 +103,6 @@ document.addEventListener("DOMContentLoaded", function() {
     s.textContent = ".suggestions-box {display:none;border:1px solid #3a3a5e;max-width:200px;position:absolute;background:#16213e;color:#fff;z-index:1000;}.item-option {padding:2px 5px;cursor:pointer;}.item-option:hover {background-color:#dc3545;}";
     document.head.appendChild(s);
 
+inputSearch = document.querySelector("input[suggestions]");
     initAutoCompleteEvents();
 }, false);
