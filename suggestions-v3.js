@@ -93,6 +93,7 @@ function initAutoCompleteEvents() {
 }
 
 document.addEventListener("DOMContentLoaded", function() {
+    if (!inputSearch) return;
     var b = document.createElement("div");
     b.className = "suggestions-box";
 
