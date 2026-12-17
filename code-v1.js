@@ -93,18 +93,30 @@ function alertPro(message, type) {
 		}, 5000);
 	}, 0);
 }
-
 function copyText(data) {
 	var t = document.createElement("textarea");
 	var p = typeof data === "string" ? data : JSON.stringify(data, null, 2);
 	t.value = p;
 	document.body.appendChild(t);
+	t.focus();
 	t.select();
-	document.execCommand("copy");
+
+	var copied = false;
+	try {
+		copied = document.execCommand("copy");
+	} catch (e) {
+		copied = false;
+	}
+
 	document.body.removeChild(t);
-	var msg = t.value.length < 50 ? t.value : "تم النسخ";
-	if(typeof alertPro === "function") return alertPro(msg);
-	alert(msg);
+
+	if (copied) {
+		var msg = p.length < 50 ? p : "تم النسخ";
+		if (typeof alertPro === "function") return alertPro(msg);
+		alert(msg);
+	} else {
+		prompt("لم يتم النسخ تلقائيًا. انسخ النص يدويًا:", p);
+	}
 }
 
 function timeSince(date) {
