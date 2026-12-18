@@ -637,3 +637,22 @@ async function getGitHubTree() {
 		return null;
 	}
 }
+
+async function getBigText(name) {
+    const res = await fetch(pass.url + "/" + name, {
+        headers: {
+            Authorization: "Bearer " + pass.token
+        }
+    });
+    if (!res.ok) throw new Error("Metadata fetch failed: " + res.status);
+
+    const data = await res.json();
+    const fileRes = await fetch(data.download_url);
+    if (!fileRes.ok) throw new Error("Download failed: " + fileRes.status);
+
+    return fileRes.text();
+}
+
+async function getBigJson(fileName) {
+    return JSON.parse(await getBigText(fileName));
+}
